@@ -2,6 +2,13 @@
 
 Projeto simples de cardápio semanal para o refeitório do IFSP.
 
+## Integrantes:
+
+- Matheus Martins Liberalli
+- Rafael
+- Beatriz
+- Danilo
+
 ## Problema:
 
 - Falta de conhecimento prévio a respeito do cardápio do dia.
