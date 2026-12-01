@@ -1,6 +1,6 @@
 # Cardápio Digital
 
-Projeto de cardápio semanal para o refeitório do IFSP. A página mostra o prato principal, a bebida e a fruta de cada dia da semana.
+Projeto simples de cardápio semanal para o refeitório do IFSP.
 
 ## Problema:
 
@@ -10,6 +10,11 @@ Projeto de cardápio semanal para o refeitório do IFSP. A página mostra o prat
 
 - Estudantes.
 
-## Solução:
+## Como funciona o acesso
 
-- A criação de um cardápio digital que é atualizado diariamente mostrando o que será servido.
+- Visitantes podem visualizar o cardápio, mas não podem fazer alterações.
+- Para alterar o cardápio ou gerenciar os alimentos, é necessário entrar com uma conta.
+- Para criar a primeira conta, clique em **Criar conta** na página inicial.
+- Depois de entrar, aparece a área **Gerenciar alimentos**, onde é possível cadastrar, alterar e excluir pratos, bebidas e frutas.
+- Um item que já esteja sendo usado em um cardápio não pode ser excluído. Primeiro retire esse item do cardápio.
+

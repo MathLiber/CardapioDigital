@@ -32,6 +32,15 @@ $frutas = $pdo->query("SELECT * FROM FRUTA ORDER BY NOME")->fetchAll(PDO::FETCH_
 </head>
 <body>
     <h1>Cardápio Semanal</h1>
+    <div class="acesso"><p>
+        <?php if (isset($_SESSION["usuario_id"])) { ?>
+            Olá, <?php echo htmlspecialchars($_SESSION["usuario_nome"]); ?>!
+            <a href="sair.php">Sair</a>
+        <?php } else { ?>
+            Você está acessando como visitante.
+            <a href="login.php">Entrar</a> | <a href="cadastro.php">Criar conta</a>
+        <?php } ?>
+    </p></div>
 
     <table id="tabela">
         <tr>
@@ -56,9 +65,10 @@ $frutas = $pdo->query("SELECT * FROM FRUTA ORDER BY NOME")->fetchAll(PDO::FETCH_
         </tr>
     </table>
 
+    <?php if (isset($_SESSION["usuario_id"])) { ?>
     <button id="editar">Editar Cardápio</button>
 
-    <form id="formulario" style="display:none;">
+    <form id="formulario" class="painel" style="display:none;">
         <h2>Editar cardápio</h2>
 
         <label>Dia:</label>
@@ -95,6 +105,28 @@ $frutas = $pdo->query("SELECT * FROM FRUTA ORDER BY NOME")->fetchAll(PDO::FETCH_
         <button type="submit">Salvar</button>
         <button type="button" id="limpar">Excluir cardápio do dia</button>
     </form>
+
+    <hr>
+    <div class="gerenciar">
+    <h2>Gerenciar alimentos</h2>
+    <p>Escolha o tipo de item para cadastrar, alterar ou excluir.</p>
+    <label for="tipo_item">Tipo:</label>
+    <select id="tipo_item">
+        <option value="prato">Prato principal</option>
+        <option value="bebida">Bebida</option>
+        <option value="fruta">Fruta</option>
+    </select>
+    <form id="form_item">
+        <label>Itens cadastrados:</label>
+        <select id="item_id" name="id"></select><br>
+        <label>Nome:</label>
+        <input type="text" id="item_nome" name="nome" required>
+        <button type="submit" id="salvar_item">Cadastrar</button>
+        <button type="button" id="alterar_item">Alterar</button>
+        <button type="button" id="excluir_item">Excluir</button>
+    </form>
+    </div>
+    <?php } ?>
 
     <p id="mensagem"></p>
     <script>
